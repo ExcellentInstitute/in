@@ -362,13 +362,27 @@ const defaultAppsData = [
         playUrl: DEV_STORE_URL,
         description: "Dedicated offline Relational Database & SQL query execution engine. Create tables, run complex JOINs, practice DDL/DML commands, and visualize relational schemas with pre-loaded university practical datasets.",
         features: ["Offline SQLite Engine", "Visual Table Output", "Pre-loaded Sample DBs", "SQL Keyword Bar"]
+    },
+    {
+        id: "com.excellentinstitute.Olearningapp",
+        title: "Odisha Books 1-10 & AI Tutor",
+        shortSub: "Odisha Textbooks & AI Tutor",
+        status: "upcoming",
+        category: "Upcoming • School Learning & AI Tutor",
+        version: "In Development",
+        updated: "Coming Soon",
+        icon: "fa-solid fa-book-open-reader",
+        iconBg: "linear-gradient(135deg, #7c3aed, #ec4899)",
+        playUrl: "https://play.google.com/store/apps/details?id=com.excellentinstitute.Olearningapp",
+        description: "Complete learning companion for Class 1 to 10 BSE Odisha students. Read chapter-wise textbooks offline, practice smart exercises, and get instant step-by-step explanations from an interactive AI Tutor.",
+        features: ["Class 1–10 Odisha Books", "24/7 AI Doubt Tutor", "Offline PDF Reader", "Chapter-wise Practice", "Odia & English Support"]
     }
 ];
 
 const defaultGeneralConfig = {
     tagline: "EMPOWERING MINDS • ELEVATING CAREERS • SINCE 2026",
-    tickerHeadline: "📢 ADMISSIONS OPEN FOR 8TH & ABOVE STUDENTS!",
-    tickerCourses: "BCC, CCC, CMS, Computer Typing, DCA, PGDCA, Web Development, Graphic Design, Tally, Core Java",
+    tickerHeadline: "📢 ADMISSIONS OPEN — 295+ CAREER-FOCUSED COURSES!",
+    tickerCourses: "BCC, CCC, DCA, PGDCA, ADCA, Tally Prime + GST, Advanced Excel, Python & AI, Data Science, Full Stack Web, AutoCAD, Ethical Hacking, SSC/RRB Typing, +280 More",
     sessionBadge: "Session 2026",
     address: "Teachers Colony, Rear Side of SBI Bank, Surada, Ganjam, Odisha",
     phone1: "8658219398",
@@ -1136,6 +1150,7 @@ function updateAllAppCountersAndSidebar() {
     setTxt('pill-live-apps', liveCount);
     setTxt('pill-upcoming-apps', upcomingCount);
     setTxt('portal-app-pill-text', `${liveCount} LIVE • ${upcomingCount} UPCOMING`);
+    setTxt('portal-total-apps-count', totalCount);
     setTxt('mobile-nav-apps', `Our Apps (${liveCount} Live • ${upcomingCount} Upcoming)`);
 
     const navBadge = document.querySelector('.nav-app-badge');
@@ -1237,11 +1252,14 @@ function applyLiveSiteConfigToDOM() {
     const tickerTrack = document.querySelector('.ticker-track');
     if (tickerTrack && generalSiteConfig.tickerHeadline && generalSiteConfig.tickerCourses) {
         const cars = generalSiteConfig.tickerCourses.split(',').map(c => c.trim()).filter(Boolean);
-        const carsHtml = cars.map((c, idx) => `<span class="train-car">${c}</span>${idx < cars.length - 1 ? '<span class="train-link">▬</span>' : ''}`).join('');
+        const carsHtml = cars.map((c, idx) => {
+            const safeCar = escapeHtml(c);
+            return `<span class="train-car" onclick="openCourseFromTicker('${safeCar}')">${safeCar}</span>${idx < cars.length - 1 ? '<span class="train-link">▬</span>' : ''}`;
+        }).join('');
         const singleTrain = `
             <div class="train-msg">
                 <span style="font-size: 24px;">🚂</span>
-                <span class="highlight-text">${generalSiteConfig.tickerHeadline}</span>
+                <span class="highlight-text">${escapeHtml(generalSiteConfig.tickerHeadline)}</span>
                 ${carsHtml} 🚃
             </div>
         `;
@@ -1303,6 +1321,30 @@ function applyLiveSiteConfigToDOM() {
     }
 }
 
+// Jump straight from a home-page scrolling ticker car into the Courses Explorer
+function openCourseFromTicker(label) {
+    switchPage('courses');
+    setTimeout(() => {
+        const clean = String(label || '').trim();
+        const searchMap = {
+            'Tally Prime + GST': 'Tally',
+            'Python & AI': 'Python',
+            'Full Stack Web': 'Full Stack',
+            'SSC/RRB Typing': 'Typing'
+        };
+        const term = clean.startsWith('+') ? '' : (searchMap[clean] || clean);
+        catalogDurationFilter = 'all';
+        catalogGoalFilter = 'all';
+        catalogCategoryFilter = 'all';
+        catalogSearchQuery = term;
+        catalogVisibleLimit = 24;
+        const inp = document.getElementById('catalog-search-input');
+        if (inp) inp.value = term;
+        renderCourseCatalog();
+        scrollToFullCatalog();
+    }, 80);
+}
+
 // Connect to Firebase `site_config` for real-time synchronization
 function initRealtimeSiteConfigSync() {
     if (typeof firebase === 'undefined' || !firebase.apps.length) return;
@@ -1311,8 +1353,22 @@ function initRealtimeSiteConfigSync() {
             const data = snapshot.val();
             if (!data) return;
 
-            if (Array.isArray(data.apps)) instituteAppsData = data.apps;
-            if (data.general) generalSiteConfig = { ...defaultGeneralConfig, ...data.general };
+            if (Array.isArray(data.apps)) {
+                const existingIds = new Set(data.apps.map(a => a.id));
+                const newlyAddedDefaults = defaultAppsData.filter(a => !existingIds.has(a.id));
+                instituteAppsData = [...data.apps, ...newlyAddedDefaults];
+            }
+            if (data.general) {
+                const mergedGeneral = { ...defaultGeneralConfig, ...data.general };
+                // Auto-upgrade legacy 10-course ticker if it was never customized in #admin
+                if (mergedGeneral.tickerHeadline === "📢 ADMISSIONS OPEN FOR 8TH & ABOVE STUDENTS!") {
+                    mergedGeneral.tickerHeadline = defaultGeneralConfig.tickerHeadline;
+                }
+                if (mergedGeneral.tickerCourses === "BCC, CCC, CMS, Computer Typing, DCA, PGDCA, Web Development, Graphic Design, Tally, Core Java") {
+                    mergedGeneral.tickerCourses = defaultGeneralConfig.tickerCourses;
+                }
+                generalSiteConfig = mergedGeneral;
+            }
             if (Array.isArray(data.team)) teamMembersData = data.team;
             if (Array.isArray(data.courses)) coursesSiteData = data.courses;
             if (Array.isArray(data.catalogCourses) && data.catalogCourses.length > 0) {
@@ -1711,17 +1767,24 @@ function renderAdminTabContent(tab) {
 function toggleAppLiveStatus(idx) {
     const app = instituteAppsData[idx];
     if (!app) return;
+    const catParts = String(app.category || '').split('•');
+    const subCategory = (catParts[1] || 'Educational App').trim();
+    const cleanShortSub = String(app.shortSub || subCategory).replace(/\s*•\s*Live$/i, '').trim();
+
     if (app.status === 'live') {
         app.status = 'upcoming';
-        app.category = 'Upcoming • Offline Programming IDE';
+        app.category = `Upcoming • ${subCategory}`;
+        app.shortSub = cleanShortSub;
         app.version = 'In Development';
         app.updated = 'Coming Soon';
     } else {
+        const nowLabel = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
         app.status = 'live';
-        app.category = 'Education • Offline Programming IDE';
+        app.category = `Education • ${subCategory}`;
+        app.shortSub = `${cleanShortSub} • Live`;
         if (app.version === 'In Development') app.version = 'v1.0';
-        if (app.updated === 'Coming Soon') app.updated = 'Nov 2026';
-        if (app.playUrl === DEV_STORE_URL) {
+        if (app.updated === 'Coming Soon') app.updated = nowLabel;
+        if (!app.playUrl || app.playUrl === DEV_STORE_URL) {
             app.playUrl = `https://play.google.com/store/apps/details?id=${app.id}`;
         }
     }
