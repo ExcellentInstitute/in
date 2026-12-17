@@ -436,13 +436,686 @@ const defaultCoursesData = [
     { id: "java", track: 3, shortName: "Core Java", fullTitle: "Core Java", dur: "3 Months", who: "Software Aspirants", why: "Backend Dev Foundation", preview: "Learn OOPs, logic, and core Java concepts.", learn: "Object-Oriented Programming|Java Control Structures|Classes & Methods|Inheritance & Polymorphism|Exception Handling|Practical & Viva", origFee: "2000", discFee: "1500" }
 ];
 
+// ==========================================================================
+// 📚 COMPLETE 295+ COURSE PROSPECTUS DATABASE & EXPLORER ENGINE
+// ==========================================================================
+const CATALOG_DURATIONS = [
+    "1 Month",
+    "1.5 Months",
+    "2 Months",
+    "3 Months",
+    "4–6 Months",
+    "1 Year",
+    "1.5 Years",
+    "2 Years",
+    "Professional & Specialized"
+];
+
+const CAREER_GOALS = [
+    { key: "all", label: "All Tracks", icon: "fa-solid fa-layer-group" },
+    { key: "beginners", label: "Beginners & Students", icon: "fa-solid fa-seedling" },
+    { key: "office", label: "Office & Accounting", icon: "fa-solid fa-file-invoice-dollar" },
+    { key: "govt", label: "Govt Exams & Portals", icon: "fa-solid fa-landmark" },
+    { key: "web", label: "Web & Digital Marketing", icon: "fa-solid fa-globe" },
+    { key: "dev", label: "Software, App & Game Dev", icon: "fa-solid fa-code" },
+    { key: "data_ai", label: "Data Science, AI & Cloud", icon: "fa-solid fa-brain" },
+    { key: "cyber_hw", label: "Cyber, Network & Repair", icon: "fa-solid fa-shield-halved" },
+    { key: "design_cad", label: "Design, Animation & CAD", icon: "fa-solid fa-compass-drafting" }
+];
+
+const RAW_PROSPECTUS_SEED = [
+    ["1 Month", "Basic Computer & Office Tools", [
+        ["Basic Computer & Office Tools", "Master the fundamentals of digital literacy", "beginners"],
+        ["Certificate in Typing Test (Hindi & English)", "Achieve professional typing speeds", "govt"],
+        ["MS Word", "Document creation mastery", "beginners"],
+        ["MS PowerPoint", "Presentation excellence", "beginners"],
+        ["Microsoft Outlook & Email Management", "Professional communication skills", "office"],
+        ["Document Management System", "Organize digital workflows", "office"],
+        ["File Management & Digital Filing", "Efficient data organization", "beginners"],
+        ["Virtual Office Tools (Zoom, Meet, Teams)", "Remote collaboration expertise", "office"],
+        ["Resume & Cover Letter Writing", "Professional job application skills", "beginners"],
+        ["Introduction to Google Docs & Spreadsheets", "Cloud-based productivity", "beginners"],
+        ["Basic Data Entry & Form Filling", "Accurate data processing", "office"],
+        ["Digital Signature & e-Signature Usage", "Secure document authentication", "govt"],
+        ["PDF Management & Editing", "Professional document handling", "office"],
+        ["Basic Spreadsheet Formulas (Excel/Sheets)", "Data calculation fundamentals", "office"]
+    ]],
+    ["1 Month", "Web & Digital Basics", [
+        ["CSS3 / DHTML / HTML", "Web development foundations", "web"],
+        ["Domain & Hosting Mastery", "Website infrastructure basics", "web"],
+        ["Google Search Console + Analytics", "Web performance tracking", "web"],
+        ["Social Media Tools (Hootsuite, Buffer)", "Social media management", "web"],
+        ["Landing Page Creation (Instapage/Unbounce)", "Marketing page design", "web"],
+        ["Basic Internet Browsing & Research Skills", "Effective online research", "beginners"],
+        ["Introduction to Cloud Storage (Google Drive, OneDrive)", "Cloud computing basics", "beginners"],
+        ["Web Browser Security & Privacy", "Safe browsing practices", "cyber_hw"],
+        ["Introduction to Online Forms & Applications", "Digital form handling", "beginners"]
+    ]],
+    ["1 Month", "Specialized & Digital Awareness", [
+        ["Shell Scripting with Bash", "Command-line automation", "dev"],
+        ["AI for Everyone (Non-Coders)", "Artificial intelligence literacy", "data_ai"],
+        ["AI Tools for Productivity (ChatGPT, DALL·E, etc.)", "AI-powered productivity", "data_ai"],
+        ["Cybersecurity Awareness", "Digital security fundamentals", "cyber_hw"],
+        ["Safe Digital Payments Course", "Secure financial transactions", "beginners"],
+        ["SSL & Secure Web Browsing", "Web security protocols", "cyber_hw"],
+        ["Personal Data Protection (India + Global)", "Privacy compliance", "cyber_hw"],
+        ["Cyber Law & IT Act Basics", "Legal technology framework", "cyber_hw"],
+        ["Internet Modem & Router Setup", "Network configuration", "cyber_hw"],
+        ["Introduction to VPNs", "Secure internet connections", "cyber_hw"],
+        ["Basics of Digital Marketing for Non-Profits", "Social impact marketing", "web"]
+    ]],
+    ["1 Month", "Government & Exam Preparation", [
+        ["Digital India Awareness Certification", "Government digitization", "govt"],
+        ["Typing Software Proficiency", "Advanced typing skills", "govt"],
+        ["Public Sector Document Formatting", "Government document standards", "govt"],
+        ["eOffice File Management", "Digital office systems", "govt"],
+        ["Invoice & Billing for Govt Tenders", "Government procurement", "govt"],
+        ["Document Digitization & Archiving", "Digital record keeping", "govt"],
+        ["Govt Job Salary Slip Design with Excel", "Government payroll systems", "govt"],
+        ["Aadhaar Card Services & Update Procedures", "Identity verification systems", "govt"],
+        ["Passport Seva Portal Operations", "Government service delivery", "govt"],
+        ["Income Tax e-Filing Procedures", "Tax compliance systems", "govt"],
+        ["PFMS (Public Financial Management System) Training", "Financial management", "govt"],
+        ["CSC Operator Certification", "Common Service Center operations", "govt"],
+        ["PMGDISHA Operator Certification", "Digital literacy program", "govt"]
+    ]],
+    ["1.5 Months", "Office & Data Management", [
+        ["Advanced Excel for Data Analytics", "Data analysis mastery", "office"],
+        ["Google Workspace (Docs, Sheets, Slides)", "Cloud productivity suite", "office"],
+        ["Tally Prime with GST", "Accounting software expertise", "office"],
+        ["Zoho Books Training", "Cloud accounting solutions", "office"],
+        ["QuickBooks Professional Training", "Business accounting systems", "office"],
+        ["Practical GST Return Filing", "Tax compliance procedures", "office"],
+        ["Peachtree Accounting", "Legacy accounting systems", "office"],
+        ["Data Validation & Cleaning in Excel", "Data quality assurance", "office"],
+        ["Pivot Tables & Charts in Excel", "Advanced data visualization", "office"],
+        ["Advanced Google Sheets Functions", "Cloud spreadsheet mastery", "office"],
+        ["Database Fundamentals (Introduction to Access/SQL)", "Database basics", "data_ai"]
+    ]],
+    ["1.5 Months", "Web Development & Digital Marketing Basics", [
+        ["Wix Website Builder", "No-code website creation", "web"],
+        ["Elementor Pro Design", "WordPress page building", "web"],
+        ["WooCommerce for WordPress", "E-commerce development", "web"],
+        ["SEO Basics & On-Page SEO", "Search engine optimization", "web"],
+        ["Facebook & Instagram Ads", "Social media advertising", "web"],
+        ["Affiliate Marketing", "Performance marketing", "web"],
+        ["Email Marketing using Mailchimp", "Email campaign management", "web"],
+        ["Personal Branding with LinkedIn", "Professional networking", "web"],
+        ["Introduction to Content Management Systems (CMS)", "Web content management", "web"]
+    ]],
+    ["1.5 Months", "Programming & Technical Skills", [
+        ["TypeScript for Beginners", "Type-safe JavaScript", "dev"],
+        ["Lua Scripting Language", "Lightweight scripting", "dev"],
+        ["Excel Data Dashboards", "Business intelligence visualization", "office"],
+        ["NLP Introduction (Text Data)", "Natural language processing", "data_ai"],
+        ["Google Colab + Jupyter Notebooks", "Data science environments", "data_ai"],
+        ["Network Security Basics", "Cybersecurity fundamentals", "cyber_hw"],
+        ["CCTV Installation", "Security systems setup", "cyber_hw"],
+        ["Firewall Configuration & Tools", "Network protection", "cyber_hw"],
+        ["Introduction to Digital Forensics", "Cyber investigation basics", "cyber_hw"],
+        ["Basic Data Structures & Algorithms", "Programming foundations", "dev"],
+        ["Introduction to Version Control (Git Basics)", "Code management", "dev"]
+    ]],
+    ["1.5 Months", "Government Services", [
+        ["Banking Computer Aptitude Practice", "Banking exam computer preparation", "govt"],
+        ["Government Clerk Exam Typing Practice", "Clerical skill development", "govt"],
+        ["Legal Typing & Documentation Formatting", "Legal document preparation", "govt"]
+    ]],
+    ["2 Months", "Advanced Office & Business Applications", [
+        ["Business Communication with MS Office", "Professional communication", "office"],
+        ["Data Entry & Back Office Support", "Administrative excellence", "office"],
+        ["Excel with Macros (VBA)", "Automation programming", "office"],
+        ["Payroll Processing & Software", "HR systems management", "office"],
+        ["Business Taxation Certification", "Tax professional skills", "office"],
+        ["Advanced PowerPoint Presentations", "Presentation design mastery", "office"],
+        ["Microsoft Project Basics", "Project management tools", "office"],
+        ["CRM Software Fundamentals (Salesforce Introduction)", "Customer relationship management", "office"],
+        ["SharePoint Collaboration Basics", "Enterprise collaboration", "office"],
+        ["Office 365 Administration Fundamentals", "Cloud office management", "office"]
+    ]],
+    ["2 Months", "Web Development & Digital Marketing", [
+        ["WordPress Development (with Elementor)", "Content management system", "web"],
+        ["Webflow for Beginners", "Visual web development", "web"],
+        ["Shopify Store Creation", "E-commerce platform mastery", "web"],
+        ["Google Ads (Search & Display)", "Pay-per-click advertising", "web"],
+        ["YouTube Channel Growth & Monetization", "Video content strategy", "web"],
+        ["SEO with Ahrefs & SEMrush", "Advanced SEO tools", "web"],
+        ["Online Dropshipping Store Setup", "E-commerce business model", "web"],
+        ["Responsive Web Design Principles", "Mobile-first design", "web"],
+        ["JavaScript DOM Manipulation", "Interactive web development", "web"],
+        ["Introduction to ReactJS for Web", "Modern JavaScript framework", "web"],
+        ["User Experience (UX) Design Fundamentals", "Design thinking", "design_cad"]
+    ]],
+    ["2 Months", "Programming Languages", [
+        ["C Programming", "System programming foundation", "dev"],
+        ["C++", "Object-oriented programming", "dev"],
+        ["Python", "Versatile programming language", "dev"],
+        ["Visual Basic", "Windows application development", "dev"],
+        ["Kotlin for Android", "Mobile app development", "dev"],
+        ["Swift for iOS Development", "Apple ecosystem programming", "dev"],
+        ["Go Programming", "Modern system programming", "dev"],
+        ["Rust Programming Basics", "Memory-safe programming", "dev"],
+        ["Ruby on Rails", "Web application framework", "dev"],
+        ["R for Data Analysis", "Statistical computing", "data_ai"],
+        ["Dart & Flutter Basics", "Cross-platform mobile development", "dev"],
+        ["Perl Scripting", "Text processing automation", "dev"],
+        ["Assembly Language Basics", "Low-level programming", "dev"],
+        ["LISP Programming Introduction", "Functional programming", "dev"]
+    ]],
+    ["2 Months", "Data Science & AI", [
+        ["Introduction to Data Science", "Data analysis fundamentals", "data_ai"],
+        ["Tableau Beginner to Intermediate", "Data visualization", "data_ai"],
+        ["Power BI for Business Analysis", "Microsoft business intelligence", "data_ai"],
+        ["Machine Learning with Python (Basics)", "AI algorithm introduction", "data_ai"],
+        ["Pandas & Data Wrangling in Python", "Data manipulation", "data_ai"],
+        ["Data Storytelling & Visualization", "Narrative data presentation", "data_ai"],
+        ["SQL for Data Analysis", "Database querying", "data_ai"],
+        ["NoSQL Databases (MongoDB/Cassandra Introduction)", "Modern databases", "data_ai"]
+    ]],
+    ["2 Months", "Cybersecurity & Networking", [
+        ["Ethical Hacking Fundamentals", "Penetration testing basics", "cyber_hw"],
+        ["Computer Assembling & Maintenance", "Hardware expertise", "cyber_hw"],
+        ["Operating System Security (Windows/Linux)", "OS hardening", "cyber_hw"],
+        ["Network Monitoring & Troubleshooting", "Network management", "cyber_hw"],
+        ["Introduction to Cloud Security", "Cloud protection strategies", "cyber_hw"]
+    ]],
+    ["2 Months", "Hardware & IoT", [
+        ["Raspberry Pi for Beginners", "Single-board computing", "cyber_hw"],
+        ["Arduino Projects for Students", "Microcontroller programming", "cyber_hw"],
+        ["IoT with Smart Home Devices", "Internet of Things applications", "cyber_hw"],
+        ["Basic Mobile Device Troubleshooting", "Mobile repair basics", "cyber_hw"]
+    ]],
+    ["2 Months", "Government & Administrative", [
+        ["SSC CHSL Skill Test Computer Preparation", "Government exam prep", "govt"],
+        ["SSC CGL Data Entry Test Practice", "Civil service preparation", "govt"],
+        ["RRB NTPC Computer Awareness & Typing", "Railway exam preparation", "govt"],
+        ["Agniveer Army Computer Skill Training", "Military service preparation", "govt"],
+        ["Basic IT & Office Skills for State PSC", "State service exams", "govt"],
+        ["Hindi Typing (Kruti Dev & Remington)", "Indian language typing", "govt"],
+        ["English Typing with Speed Improvement", "Professional typing", "govt"],
+        ["SSC DEO Typing Skill Practice", "Data entry operator preparation", "govt"]
+    ]],
+    ["3 Months", "Basic Computer Skills & Certifications", [
+        ["Certificate in Computer Application (CCA)", "Comprehensive computer skills", "beginners"],
+        ["Certificate in Office Automation & Internet (CCOAI)", "Office productivity", "office"],
+        ["Certificate in Computer Accounting (CCCA)", "Financial software mastery", "office"],
+        ["Certificate in Desktop Publishing (DTP)", "Document design and layout", "design_cad"],
+        ["Certificate in Ethical Hacking (CCEH)", "Cybersecurity certification", "cyber_hw"],
+        ["Basic Computer Course (BCC)", "Digital literacy foundation", "beginners"],
+        ["Certificate in Data Entry Operator", "Data processing certification", "office"],
+        ["Certificate in Computer Concepts (CCC)", "Computer fundamentals", "beginners"],
+        ["Office Assistant Certification", "Administrative support skills", "office"],
+        ["Certificate in Advance Computer Software (CACS)", "Advanced software usage", "office"],
+        ["IT Essentials: Hardware and Software (CompTIA A+ Preparation)", "IT support", "cyber_hw"],
+        ["Network Fundamentals (CompTIA Network+ Preparation)", "Networking basics", "cyber_hw"],
+        ["Cybersecurity Fundamentals (CompTIA Security+ Preparation)", "Security basics", "cyber_hw"],
+        ["Introduction to Cloud Computing (AWS/Azure Basics)", "Cloud foundations", "data_ai"],
+        ["Linux Operating System Basics", "Open-source OS mastery", "cyber_hw"]
+    ]],
+    ["3 Months", "Specialized Skills", [
+        ["SAP FICO Basics", "Enterprise resource planning", "office"],
+        ["PHP / MySQL", "Web development with databases", "web"],
+        ["Java (Core Java)", "Enterprise programming", "dev"],
+        ["Python for Data Science (Intermediate)", "Advanced data analysis", "data_ai"],
+        ["Web Scraping with Python", "Data extraction automation", "data_ai"],
+        ["Game Development with Unity (Basics)", "Game programming", "dev"]
+    ]],
+    ["3 Months", "Government & Training", [
+        ["Basic Computer Course for Govt Exams", "Competitive exam IT foundation", "govt"],
+        ["CTET/KVS Computer Trainer Module", "Education sector training", "govt"],
+        ["Stenography for Govt Exams", "Shorthand and typing", "govt"],
+        ["Introduction to Public Key Infrastructure (PKI)", "Digital security", "cyber_hw"]
+    ]],
+    ["3 Months", "Additional Specialized", [
+        ["Data Entry Speed & Accuracy Booster", "Productivity enhancement", "office"],
+        ["Typing with Government Form Practice", "Official document handling", "govt"],
+        ["PM-KISAN Data Entry Operator", "Agricultural program management", "govt"]
+    ]],
+    ["4–6 Months", "Professional Diplomas", [
+        ["Diploma in Computer Application (DCA)", "Comprehensive computer education", "office"],
+        ["Diploma in Office Automation & Publishing (DOAP)", "Digital publishing", "office"],
+        ["Diploma in Financial Accounting (DFA)", "Accounting expertise", "office"],
+        ["Diploma in Information Technology (DIT)", "IT professional skills", "dev"],
+        ["Diploma in Office Management", "Administrative leadership", "office"],
+        ["Diploma in Hardware Technology (DHT)", "Computer hardware mastery", "cyber_hw"],
+        ["Diploma in Hardware & Networking (DHN)", "Network infrastructure", "cyber_hw"],
+        ["Diploma in Web Designing (DWD)", "Web development expertise", "web"],
+        ["Diploma in Software Development (DSD)", "Programming excellence", "dev"],
+        ["Diploma in Desktop Publishing (DTP)", "Publishing and design", "design_cad"],
+        ["Diploma in Office Automation (DOA)", "Digital office systems", "office"],
+        ["Diploma in Office Management (DOM84)", "Management systems", "office"],
+        ["Diploma in Computer Programming (DCP)", "Multi-language programming", "dev"],
+        ["Diploma in Database Management Systems (DBMS)", "Database administration", "data_ai"],
+        ["Diploma in Digital Marketing Professional", "Marketing excellence", "web"],
+        ["Diploma in Cloud Computing Fundamentals", "Cloud technology", "data_ai"],
+        ["Diploma in Office Automation & Publishing (DIOAP87)", "Integrated office skills", "office"]
+    ]],
+    ["4–6 Months", "Web & Internet", [
+        ["Diploma in Internet Programming & Web Designing (DIPWD)", "Web development", "web"],
+        ["Diploma in Website Designing & Development (DWDD)", "Full-stack web", "web"],
+        ["Diploma in E-Commerce & SEO Basics", "Online business", "web"],
+        ["Full Stack Web Development (MERN/MEAN Stack Introduction)", "Modern web", "web"],
+        ["Advanced JavaScript & Frameworks (React/Angular/Vue.js)", "Frontend mastery", "web"],
+        ["Server-Side Scripting with Node.js", "Backend development", "dev"]
+    ]],
+    ["4–6 Months", "Accounting & Finance", [
+        ["Diploma in Computer Application & Accounting (DCAA)", "Integrated skills", "office"],
+        ["Diploma in Tally Accounting with GST", "Tax-compliant accounting", "office"],
+        ["Advanced Financial Modeling & Valuation", "Financial analysis", "office"]
+    ]],
+    ["4–6 Months", "Hardware & Technical", [
+        ["Diploma in Computer Hardware (DCH)", "Hardware specialization", "cyber_hw"],
+        ["Diploma in Mobile Maintenance (DMM)", "Mobile device repair", "cyber_hw"],
+        ["Network Administration with Windows Server", "Server management", "cyber_hw"],
+        ["Linux Server Administration", "Open-source server management", "cyber_hw"]
+    ]],
+    ["4–6 Months", "Specialized Programs", [
+        ["Certificate in Desktop Publishing (CDTP79)", "Publishing certification", "design_cad"],
+        ["Professional Diploma in Desktop Publishing (PDDTP)", "Advanced publishing", "design_cad"],
+        ["Honours Diploma in Computer Application (HDCA)", "Premium certification", "office"],
+        ["Honours Diploma in Information Technology (HDIT)", "IT excellence", "dev"],
+        ["Chip Level Laptop Repair", "Advanced hardware repair", "cyber_hw"],
+        ["Digital Shiksha E-Literacy Program", "Digital education", "beginners"],
+        ["Geographic Information Systems (GIS) Basics", "Spatial data analysis", "data_ai"]
+    ]],
+    ["4–6 Months", "Additional Technical", [
+        ["Court Clerk Typing Preparation", "Legal sector preparation", "govt"],
+        ["e-Governance Principles and Practices", "Digital governance", "govt"],
+        ["NREGA MIS Entry Operator", "Rural employment program", "govt"]
+    ]],
+    ["1 Year", "Advanced Diplomas", [
+        ["Advanced Diploma in Computer Application (ADCA)", "Advanced computing", "dev"],
+        ["Advanced Diploma in Computer Application & Web Design (ADCA-WEB)", "Web-focused computing", "web"],
+        ["Advanced Diploma in Information Technology (ADIT)", "IT mastery", "dev"],
+        ["Advanced Diploma in Computer Hardware & Networking (ADCHN)", "Infrastructure mastery", "cyber_hw"],
+        ["Advanced Diploma in Hardware Chip Level (ADHCL93)", "Hardware expertise", "cyber_hw"],
+        ["Post Graduate Diploma in Computer Application (PGDCA)", "Graduate-level computing", "dev"],
+        ["Advanced Diploma in Financial Accounting (ADFA)", "Financial excellence", "office"],
+        ["Advanced Diploma in Office Automation & Publishing", "Office mastery", "office"],
+        ["Advanced Diploma in Web Designing (ADWD)", "Web design expertise", "web"],
+        ["Advanced Diploma in Software Testing & Quality Assurance", "QA excellence", "dev"],
+        ["Advanced Diploma in Data Science & Machine Learning", "AI and analytics", "data_ai"],
+        ["Advanced Diploma in Cybersecurity & Ethical Hacking", "Security mastery", "cyber_hw"],
+        ["Advanced Diploma in Cloud Architecture (AWS/Azure/GCP)", "Cloud expertise", "data_ai"],
+        ["Advanced Diploma in IoT & Embedded Systems", "Connected devices", "cyber_hw"],
+        ["Advanced Diploma in Network Security Administration", "Security management", "cyber_hw"],
+        ["Advanced Diploma in Mobile App Development (Native/Hybrid)", "Mobile expertise", "dev"],
+        ["Advanced Diploma in Enterprise Resource Planning (ERP) Solutions", "Business systems", "office"]
+    ]],
+    ["1 Year", "Creative & Multimedia", [
+        ["Diploma in Multimedia Animation (DMA)", "Animation and graphics", "design_cad"],
+        ["Diploma in 3D Animation & VFX (VFX)", "Visual effects", "design_cad"],
+        ["Advanced Diploma in Multimedia & Animation (ADMA)", "Advanced multimedia", "design_cad"],
+        ["Advanced Graphic Design & Digital Art", "Creative excellence", "design_cad"]
+    ]],
+    ["1 Year", "Professional Training & Global Certification Prep", [
+        ["Computer Teacher Training Course (CTT)", "Education excellence", "govt"],
+        ["Certified Ethical Hacker (CEH) Preparation", "Security certification", "cyber_hw"],
+        ["Cisco Certified Network Associate (CCNA) Preparation", "Network certification", "cyber_hw"],
+        ["Microsoft Certified: Azure Administrator Associate Preparation", "Cloud certification", "data_ai"]
+    ]],
+    ["1.5 Years", "Extended Professional Development", [
+        ["Diploma in Application and Management (DAM94)", "Management integration", "office"],
+        ["Diploma in Financial Accounting Plus (DFAP92)", "Extended accounting", "office"],
+        ["Advanced Diploma in Hardware Chip Level (ADHCL93)", "Hardware mastery", "cyber_hw"],
+        ["Advanced Diploma in Full Stack Web Development", "Complete web development", "dev"],
+        ["Post Graduate Diploma in Business Analytics", "Business intelligence", "data_ai"]
+    ]],
+    ["2 Years", "Advanced Diplomas & Master Tracks", [
+        ["Advanced Diploma in Computer Application Plus (ADCAP24)", "Premier computing", "dev"],
+        ["Advanced Diploma in Information Technology Plus (ADITP25)", "IT leadership", "dev"],
+        ["Post Graduate Diploma in Information Technology (PGDIT38)", "Graduate IT", "dev"],
+        ["Advanced Diploma in Hardware & Networking", "Infrastructure mastery", "cyber_hw"],
+        ["Advanced Diploma in Graphic Design & Animation", "Creative leadership", "design_cad"],
+        ["Advanced Diploma in Artificial Intelligence & Deep Learning", "AI expertise", "data_ai"],
+        ["Advanced Diploma in DevOps Engineering", "Modern development", "data_ai"],
+        ["Advanced Diploma in Data Engineering", "Big data mastery", "data_ai"],
+        ["Advanced Diploma in Blockchain Technology", "Distributed systems", "dev"],
+        ["Advanced Diploma in Robotics Process Automation (RPA)", "Automation", "data_ai"]
+    ]],
+    ["Professional & Specialized", "CAD & Engineering Design", [
+        ["AutoCAD (2D & 3D)", "Computer-aided design", "design_cad"],
+        ["SolidWorks", "3D mechanical design", "design_cad"],
+        ["Blender", "3D modeling and animation", "design_cad"],
+        ["Fusion 360", "Integrated CAD/CAM", "design_cad"],
+        ["Revit Architecture", "Building information modeling", "design_cad"],
+        ["CATIA (Computer-Aided Three-Dimensional Interactive Application)", "Advanced CAD", "design_cad"],
+        ["Ansys (Engineering Simulation Software)", "Engineering analysis", "design_cad"],
+        ["AutoCAD Electrical", "Electrical design", "design_cad"],
+        ["AutoCAD Mechanical", "Mechanical design", "design_cad"],
+        ["MasterCAM (CNC Programming)", "Manufacturing automation", "design_cad"]
+    ]],
+    ["Professional & Specialized", "Database & Enterprise", [
+        ["SQL Server", "Microsoft database management", "data_ai"],
+        ["Oracle", "Enterprise database systems", "data_ai"],
+        ["C#", "Microsoft .NET development", "dev"],
+        ["ASP.NET Technology", "Web application development", "dev"],
+        ["Financial Modelling in Excel", "Advanced financial analysis", "office"],
+        ["SAP ABAP (Advanced Business Application Programming)", "Enterprise programming", "dev"],
+        ["Salesforce Administration", "CRM platform management", "office"],
+        ["Microsoft Dynamics 365 (CRM/ERP)", "Business applications", "office"],
+        ["Data Warehousing with ETL Tools (Informatica, Talend)", "Data integration", "data_ai"],
+        ["Big Data Technologies (Hadoop, Spark Introduction)", "Large-scale data", "data_ai"]
+    ]],
+    ["Professional & Specialized", "Programming Languages & Frameworks", [
+        ["C++ (Advanced Concepts)", "Advanced programming", "dev"],
+        ["Python (Advanced Topics)", "Expert-level Python", "dev"],
+        ["PHP (Advanced Frameworks – Laravel/Symfony)", "Web frameworks", "dev"],
+        ["Java (Spring Boot, Hibernate)", "Enterprise Java", "dev"],
+        ["Visual Basic (Advanced GUI Development)", "Windows applications", "dev"],
+        ["Kotlin for Android (Advanced)", "Advanced mobile development", "dev"],
+        ["Swift for iOS Development (Advanced)", "iOS mastery", "dev"],
+        ["Go Programming (Concurrency & Web Services)", "Modern programming", "dev"],
+        ["Rust Programming (System Level Development)", "Systems programming", "dev"],
+        ["Ruby on Rails (Advanced Web Development)", "Web framework mastery", "dev"],
+        ["R for Data Analysis (Advanced Statistics)", "Statistical computing", "data_ai"],
+        ["Dart & Flutter (Advanced App Development)", "Cross-platform apps", "dev"],
+        ["Scala Programming", "Functional programming", "dev"],
+        ["Elixir/Phoenix Framework", "Concurrent programming", "dev"],
+        ["Clojure Programming", "Lisp-based programming", "dev"]
+    ]],
+    ["Professional & Specialized", "Cybersecurity & IT Operations", [
+        ["Penetration Testing & Vulnerability Assessment", "Security testing", "cyber_hw"],
+        ["Incident Response & Forensics", "Security incident management", "cyber_hw"],
+        ["Security Information and Event Management (SIEM)", "Security monitoring", "cyber_hw"],
+        ["Certified Information Systems Security Professional (CISSP) Preparation", "Security certification", "cyber_hw"],
+        ["Cloud Security Professional (CCSP) Preparation", "Cloud security", "cyber_hw"],
+        ["ITIL (Information Technology Infrastructure Library) Foundation", "IT service management", "cyber_hw"],
+        ["CompTIA CySA+ (Cybersecurity Analyst)", "Security analysis", "cyber_hw"],
+        ["CompTIA PenTest+", "Penetration testing", "cyber_hw"],
+        ["Certified Cloud Security Engineer (CCSE)", "Cloud security engineering", "cyber_hw"],
+        ["Blockchain Security", "Distributed ledger security", "cyber_hw"],
+        ["Robotics Process Automation (RPA) with UiPath/Blue Prism", "Automation platforms", "data_ai"]
+    ]]
+];
+
+function buildDefaultCatalogCourses() {
+    const out = [];
+    let counter = 1;
+    RAW_PROSPECTUS_SEED.forEach(([duration, category, items]) => {
+        items.forEach(([name, focus, goal]) => {
+            out.push({
+                id: "cat_" + counter++,
+                name,
+                focus,
+                duration,
+                category,
+                goal: goal || "beginners",
+                fee: "",
+                active: true
+            });
+        });
+    });
+    return out;
+}
+
+const defaultCatalogCourses = buildDefaultCatalogCourses();
+
 let instituteAppsData = JSON.parse(JSON.stringify(defaultAppsData));
 let generalSiteConfig = JSON.parse(JSON.stringify(defaultGeneralConfig));
 let teamMembersData = JSON.parse(JSON.stringify(defaultTeamData));
 let coursesSiteData = JSON.parse(JSON.stringify(defaultCoursesData));
+let catalogCoursesData = JSON.parse(JSON.stringify(defaultCatalogCourses));
 let currentAppFilter = 'all';
 let isAdminUnlocked = sessionStorage.getItem('ei_admin_unlocked') === 'true';
 let currentAdminTab = 'apps';
+
+// Catalog Explorer & Admin Course Manager State
+let catalogDurationFilter = 'all';
+let catalogGoalFilter = 'all';
+let catalogCategoryFilter = 'all';
+let catalogSearchQuery = '';
+let catalogVisibleLimit = 24;
+let adminCourseSubTab = 'catalog';
+let adminCatalogSearch = '';
+let adminCatalogDuration = 'all';
+let adminCatalogLimit = 30;
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+}
+
+function scrollToFullCatalog() {
+    const el = document.getElementById('course-catalog-wrapper');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function getFilteredCatalogCourses() {
+    const q = catalogSearchQuery.trim().toLowerCase();
+    return catalogCoursesData.filter(c => {
+        if (c.active === false) return false;
+        if (catalogDurationFilter !== 'all' && c.duration !== catalogDurationFilter) return false;
+        if (catalogGoalFilter !== 'all' && c.goal !== catalogGoalFilter) return false;
+        if (catalogCategoryFilter !== 'all' && c.category !== catalogCategoryFilter) return false;
+        if (q) {
+            const hay = `${c.name} ${c.focus} ${c.category} ${c.duration}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+}
+
+function renderCourseCatalog() {
+    const grid = document.getElementById('catalog-courses-grid');
+    if (!grid) return;
+
+    const activeCourses = catalogCoursesData.filter(c => c.active !== false);
+
+    // Update Hero Stats
+    const heroTotal = document.getElementById('catalog-hero-total');
+    const statActive = document.getElementById('catalog-stat-active');
+    if (heroTotal) heroTotal.innerText = activeCourses.length;
+    if (statActive) statActive.innerText = activeCourses.length;
+
+    // 1. Render Career Goal Chips
+    const goalsBar = document.getElementById('catalog-goals-bar');
+    if (goalsBar) {
+        goalsBar.innerHTML = CAREER_GOALS.map(g => `
+            <button type="button" class="goal-chip ${catalogGoalFilter === g.key ? 'active' : ''}" onclick="setCatalogGoal('${g.key}')">
+                <i class="${g.icon}"></i> ${g.label}
+            </button>
+        `).join('');
+    }
+
+    // 2. Render Duration Tabs with Dynamic Counts
+    const durBar = document.getElementById('catalog-duration-bar');
+    if (durBar) {
+        const countsByDur = {};
+        activeCourses.forEach(c => {
+            if (catalogGoalFilter !== 'all' && c.goal !== catalogGoalFilter) return;
+            countsByDur[c.duration] = (countsByDur[c.duration] || 0) + 1;
+        });
+        const totalForGoal = Object.values(countsByDur).reduce((a, b) => a + b, 0);
+
+        durBar.innerHTML = `
+            <button type="button" class="dur-tab-btn ${catalogDurationFilter === 'all' ? 'active' : ''}" onclick="setCatalogDuration('all')">
+                All Durations <span class="count-pill">${totalForGoal}</span>
+            </button>
+        ` + CATALOG_DURATIONS.map(d => {
+            const cnt = countsByDur[d] || 0;
+            return `
+                <button type="button" class="dur-tab-btn ${catalogDurationFilter === d ? 'active' : ''}" onclick="setCatalogDuration('${escapeHtml(d)}')">
+                    ${escapeHtml(d)} <span class="count-pill">${cnt}</span>
+                </button>
+            `;
+        }).join('');
+    }
+
+    // 3. Populate Subcategory Dropdown based on active Duration & Goal
+    const catSelect = document.getElementById('catalog-category-select');
+    if (catSelect) {
+        const categories = [...new Set(
+            activeCourses
+                .filter(c => (catalogDurationFilter === 'all' || c.duration === catalogDurationFilter) &&
+                             (catalogGoalFilter === 'all' || c.goal === catalogGoalFilter))
+                .map(c => c.category)
+        )].sort();
+
+        if (catalogCategoryFilter !== 'all' && !categories.includes(catalogCategoryFilter)) {
+            catalogCategoryFilter = 'all';
+        }
+
+        catSelect.innerHTML = `<option value="all">All Categories (${categories.length})</option>` +
+            categories.map(cat => `<option value="${escapeHtml(cat)}" ${catalogCategoryFilter === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('');
+    }
+
+    // 4. Filter & Render Cards
+    const filtered = getFilteredCatalogCourses();
+    const visible = filtered.slice(0, catalogVisibleLimit);
+    const hasFilters = catalogDurationFilter !== 'all' || catalogGoalFilter !== 'all' || catalogCategoryFilter !== 'all' || catalogSearchQuery.trim() !== '';
+
+    const metaEl = document.getElementById('catalog-results-meta');
+    if (metaEl) {
+        metaEl.innerHTML = `Showing <strong>${visible.length}</strong> of <strong>${filtered.length}</strong> matching courses`;
+    }
+
+    const resetBtn = document.getElementById('catalog-reset-btn');
+    if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
+
+    const clearX = document.getElementById('catalog-search-clear');
+    if (clearX) clearX.classList.toggle('hidden', catalogSearchQuery.trim() === '');
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div class="catalog-empty-state">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h4>No matching courses found</h4>
+                <p>Try a broader keyword or clear your filters to browse all ${activeCourses.length} programs.</p>
+                <button type="button" class="catalog-reset-btn" onclick="resetCatalogFilters()">Show All Courses</button>
+            </div>
+        `;
+    } else {
+        const waNumber = (generalSiteConfig.whatsapp || '918093499722').replace(/\D/g, '');
+        grid.innerHTML = visible.map(c => {
+            const waText = encodeURIComponent(`Hello Excellent Institute! I would like fee & batch details for: ${c.name} (${c.duration}).`);
+            const feeBadge = c.fee && String(c.fee).trim()
+                ? `<span class="cat-fee-pill">Fee: ₹${escapeHtml(c.fee)}</span>`
+                : `<span class="cat-fee-pill enquire">Enquire for Fee</span>`;
+
+            return `
+                <div class="catalog-course-card">
+                    <div>
+                        <div class="cat-card-top">
+                            <span class="cat-dur-badge">${escapeHtml(c.duration)}</span>
+                            <span class="cat-tag">${escapeHtml(c.category)}</span>
+                        </div>
+                        <h4 class="cat-course-title">${escapeHtml(c.name)}</h4>
+                        <p class="cat-course-focus"><i class="fa-solid fa-circle-check"></i> ${escapeHtml(c.focus)}</p>
+                    </div>
+                    <div class="cat-card-footer">
+                        ${feeBadge}
+                        <div class="cat-card-actions">
+                            <button type="button" class="cat-apply-btn" onclick="enquireCatalogCourse('${escapeHtml(c.id)}')">
+                                Apply <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <a href="https://wa.me/${waNumber}?text=${waText}" target="_blank" rel="noopener noreferrer" class="cat-wa-btn" title="Enquire on WhatsApp">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // 5. Load More Button
+    const loadMoreArea = document.getElementById('catalog-load-more-area');
+    if (loadMoreArea) {
+        const remaining = filtered.length - visible.length;
+        if (remaining > 0) {
+            loadMoreArea.innerHTML = `
+                <button type="button" class="catalog-load-more-btn" onclick="loadMoreCatalogCourses()">
+                    <i class="fa-solid fa-plus-circle"></i> Load More Courses (${remaining} more)
+                </button>
+            `;
+        } else {
+            loadMoreArea.innerHTML = '';
+        }
+    }
+}
+
+function setCatalogDuration(dur) {
+    catalogDurationFilter = dur;
+    catalogCategoryFilter = 'all';
+    catalogVisibleLimit = 24;
+    renderCourseCatalog();
+}
+
+function setCatalogGoal(goalKey) {
+    catalogGoalFilter = goalKey;
+    catalogCategoryFilter = 'all';
+    catalogVisibleLimit = 24;
+    renderCourseCatalog();
+}
+
+function setCatalogCategory(cat) {
+    catalogCategoryFilter = cat;
+    catalogVisibleLimit = 24;
+    renderCourseCatalog();
+}
+
+function handleCatalogSearch(val) {
+    catalogSearchQuery = val;
+    catalogVisibleLimit = 24;
+    renderCourseCatalog();
+}
+
+function clearCatalogSearch() {
+    catalogSearchQuery = '';
+    const inp = document.getElementById('catalog-search-input');
+    if (inp) inp.value = '';
+    catalogVisibleLimit = 24;
+    renderCourseCatalog();
+}
+
+function resetCatalogFilters() {
+    catalogDurationFilter = 'all';
+    catalogGoalFilter = 'all';
+    catalogCategoryFilter = 'all';
+    catalogSearchQuery = '';
+    catalogVisibleLimit = 24;
+    const inp = document.getElementById('catalog-search-input');
+    if (inp) inp.value = '';
+    renderCourseCatalog();
+}
+
+function loadMoreCatalogCourses() {
+    catalogVisibleLimit += 30;
+    renderCourseCatalog();
+}
+
+function enquireCatalogCourse(courseId) {
+    const course = catalogCoursesData.find(c => c.id === courseId);
+    if (!course) return;
+
+    switchPage('portal');
+    setTimeout(() => {
+        const selectEl = document.getElementById('reg-course');
+        if (selectEl) {
+            const optionLabel = `${course.name} (${course.duration})`;
+            let existing = Array.from(selectEl.options).find(o => o.value === optionLabel);
+            if (!existing) {
+                existing = document.createElement('option');
+                existing.value = optionLabel;
+                existing.textContent = optionLabel;
+                selectEl.appendChild(existing);
+            }
+            selectEl.value = optionLabel;
+            selectEl.style.borderColor = 'var(--brand)';
+            selectEl.style.boxShadow = '0 0 0 4px rgba(0, 65, 255, 0.2)';
+            setTimeout(() => {
+                selectEl.style.boxShadow = '';
+            }, 2200);
+        }
+        const formCard = document.getElementById('public-reg-form');
+        if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+}
 
 // Update all live/upcoming counters, badges, and the Student Portal sidebar list
 function updateAllAppCountersAndSidebar() {
@@ -642,9 +1315,13 @@ function initRealtimeSiteConfigSync() {
             if (data.general) generalSiteConfig = { ...defaultGeneralConfig, ...data.general };
             if (Array.isArray(data.team)) teamMembersData = data.team;
             if (Array.isArray(data.courses)) coursesSiteData = data.courses;
+            if (Array.isArray(data.catalogCourses) && data.catalogCourses.length > 0) {
+                catalogCoursesData = data.catalogCourses;
+            }
 
             renderInstituteApps(currentAppFilter);
             applyLiveSiteConfigToDOM();
+            renderCourseCatalog();
 
             if (isAdminUnlocked && window.location.hash === '#admin') {
                 renderAdminTabContent(currentAdminTab);
@@ -725,10 +1402,12 @@ async function saveAdminConfigToFirebase(sectionLabel) {
             general: generalSiteConfig,
             team: teamMembersData,
             courses: coursesSiteData,
+            catalogCourses: catalogCoursesData,
             lastUpdated: new Date().toISOString()
         });
         renderInstituteApps(currentAppFilter);
         applyLiveSiteConfigToDOM();
+        renderCourseCatalog();
         alert(`✅ ${sectionLabel} saved and published live!`);
     } catch (err) {
         alert("⚠️ Saved locally in session, but Firebase write failed. Check database rules or internet.");
@@ -816,39 +1495,124 @@ function renderAdminTabContent(tab) {
             </div>
         `;
     } else if (tab === 'courses') {
-        box.innerHTML = coursesSiteData.map((c, idx) => `
-            <div class="admin-card">
-                <div class="admin-card-header">
-                    <h3>🎓 ${c.shortName} — ${c.fullTitle}</h3>
-                </div>
-                <div class="admin-grid-3">
-                    <div class="admin-field">
-                        <label>Duration</label>
-                        <input type="text" value="${c.dur}" onchange="coursesSiteData[${idx}].dur = this.value">
-                    </div>
-                    <div class="admin-field">
-                        <label>Original Strike Fee (₹)</label>
-                        <input type="text" value="${c.origFee}" onchange="coursesSiteData[${idx}].origFee = this.value">
-                    </div>
-                    <div class="admin-field">
-                        <label>Discounted Active Fee (₹)</label>
-                        <input type="text" value="${c.discFee}" onchange="coursesSiteData[${idx}].discFee = this.value">
-                    </div>
-                </div>
-                <div class="admin-field">
-                    <label>Card Preview Line</label>
-                    <input type="text" value="${c.preview}" onchange="coursesSiteData[${idx}].preview = this.value">
-                </div>
-                <div class="admin-field">
-                    <label>Modal Syllabus Topics (Separated by | pipe)</label>
-                    <input type="text" value="${c.learn}" onchange="coursesSiteData[${idx}].learn = this.value">
-                </div>
+        const subTabHeader = `
+            <div class="admin-subtabs">
+                <button type="button" class="admin-tab-btn ${adminCourseSubTab === 'catalog' ? 'active' : ''}" onclick="switchAdminCourseSubTab('catalog')">
+                    <i class="fa-solid fa-book-open"></i> Full Prospectus Catalog (${catalogCoursesData.length})
+                </button>
+                <button type="button" class="admin-tab-btn ${adminCourseSubTab === 'flagship' ? 'active' : ''}" onclick="switchAdminCourseSubTab('flagship')">
+                    <i class="fa-solid fa-star"></i> Flagship Elite Cards (${coursesSiteData.length})
+                </button>
             </div>
-        `).join('') + `
-            <button type="button" class="admin-btn-primary" style="align-self:flex-start; padding:15px 28px; font-size:15px;" onclick="saveAdminConfigToFirebase('Courses & Fees')">
-                <i class="fa-solid fa-cloud-arrow-up"></i> Save All Course & Fee Updates
-            </button>
         `;
+
+        if (adminCourseSubTab === 'flagship') {
+            box.innerHTML = subTabHeader + coursesSiteData.map((c, idx) => `
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3>🎓 ${escapeHtml(c.shortName)} — ${escapeHtml(c.fullTitle)}</h3>
+                    </div>
+                    <div class="admin-grid-3">
+                        <div class="admin-field">
+                            <label>Duration</label>
+                            <input type="text" value="${escapeHtml(c.dur)}" onchange="coursesSiteData[${idx}].dur = this.value">
+                        </div>
+                        <div class="admin-field">
+                            <label>Original Strike Fee (₹)</label>
+                            <input type="text" value="${escapeHtml(c.origFee)}" onchange="coursesSiteData[${idx}].origFee = this.value">
+                        </div>
+                        <div class="admin-field">
+                            <label>Discounted Active Fee (₹)</label>
+                            <input type="text" value="${escapeHtml(c.discFee)}" onchange="coursesSiteData[${idx}].discFee = this.value">
+                        </div>
+                    </div>
+                    <div class="admin-field">
+                        <label>Card Preview Line</label>
+                        <input type="text" value="${escapeHtml(c.preview)}" onchange="coursesSiteData[${idx}].preview = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Modal Syllabus Topics (Separated by | pipe)</label>
+                        <input type="text" value="${escapeHtml(c.learn)}" onchange="coursesSiteData[${idx}].learn = this.value">
+                    </div>
+                </div>
+            `).join('') + `
+                <button type="button" class="admin-btn-primary" style="align-self:flex-start; padding:15px 28px; font-size:15px;" onclick="saveAdminConfigToFirebase('Flagship Courses & Fees')">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Save All Flagship Updates
+                </button>
+            `;
+        } else {
+            const durOptions = CATALOG_DURATIONS.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+            const goalOptions = CAREER_GOALS.filter(g => g.key !== 'all').map(g => `<option value="${g.key}">${g.label}</option>`).join('');
+
+            box.innerHTML = subTabHeader + `
+                <div class="admin-card" style="border-left: 5px solid var(--brand);">
+                    <div class="admin-card-header">
+                        <h3>➕ Add New Course to Prospectus</h3>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="button" class="admin-btn-primary" onclick="saveAdminConfigToFirebase('Course Prospectus Catalog')">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Save & Publish Live
+                            </button>
+                            <button type="button" class="admin-btn-secondary" onclick="resetAdminCatalogDefaults()" title="Restore original 295 prospectus courses">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Default 295
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-grid-3">
+                        <div class="admin-field">
+                            <label>Course Name *</label>
+                            <input type="text" id="new-cat-name" placeholder="e.g. Prompt Engineering Mastery">
+                        </div>
+                        <div class="admin-field">
+                            <label>Duration *</label>
+                            <select id="new-cat-dur">${durOptions}</select>
+                        </div>
+                        <div class="admin-field">
+                            <label>Category *</label>
+                            <input type="text" id="new-cat-category" placeholder="e.g. Data Science & AI">
+                        </div>
+                    </div>
+                    <div class="admin-grid-3">
+                        <div class="admin-field">
+                            <label>Career Goal Track</label>
+                            <select id="new-cat-goal">${goalOptions}</select>
+                        </div>
+                        <div class="admin-field">
+                            <label>Key Focus & Outcome *</label>
+                            <input type="text" id="new-cat-focus" placeholder="e.g. Practical AI workflow automation">
+                        </div>
+                        <div class="admin-field">
+                            <label>Optional Fee (₹) — Leave blank for Enquire</label>
+                            <input type="text" id="new-cat-fee" placeholder="e.g. 2500">
+                        </div>
+                    </div>
+                    <button type="button" class="admin-btn-success" onclick="addAdminCatalogCourse()">
+                        <i class="fa-solid fa-plus"></i> Add Course to List
+                    </button>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3>🔍 Manage Existing Catalog Courses</h3>
+                        <span id="admin-cat-count-label" style="font-size:12px; font-weight:900; color:var(--brand);"></span>
+                    </div>
+                    <div class="admin-grid-2" style="margin-bottom: 14px;">
+                        <div class="admin-field" style="margin-bottom:0;">
+                            <label>Search Course Name / Category</label>
+                            <input type="text" id="admin-cat-search" value="${escapeHtml(adminCatalogSearch)}" placeholder="Type to filter courses..." oninput="setAdminCatalogFilter('search', this.value)">
+                        </div>
+                        <div class="admin-field" style="margin-bottom:0;">
+                            <label>Filter by Duration</label>
+                            <select id="admin-cat-dur" onchange="setAdminCatalogFilter('duration', this.value)">
+                                <option value="all" ${adminCatalogDuration === 'all' ? 'selected' : ''}>All Durations</option>
+                                ${CATALOG_DURATIONS.map(d => `<option value="${escapeHtml(d)}" ${adminCatalogDuration === d ? 'selected' : ''}>${escapeHtml(d)}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div id="admin-catalog-list"></div>
+                </div>
+            `;
+            renderAdminCatalogListOnly();
+        }
     } else if (tab === 'team') {
         box.innerHTML = teamMembersData.map((m, idx) => `
             <div class="admin-card">
@@ -1018,11 +1782,171 @@ async function syncPlayStoreMetadata() {
     }
 }
 
-// Trigger animations, App Ecosystem rendering, Firebase live config, and #admin routing on load
+// ==========================================================================
+// 🛠️ #ADMIN COURSE PROSPECTUS MANAGER HELPERS
+// ==========================================================================
+function switchAdminCourseSubTab(subTab) {
+    adminCourseSubTab = subTab;
+    renderAdminTabContent('courses');
+}
+
+function setAdminCatalogFilter(type, value) {
+    if (type === 'search') adminCatalogSearch = value;
+    if (type === 'duration') adminCatalogDuration = value;
+    adminCatalogLimit = 30;
+    renderAdminCatalogListOnly();
+}
+
+function renderAdminCatalogListOnly() {
+    const listEl = document.getElementById('admin-catalog-list');
+    const countEl = document.getElementById('admin-cat-count-label');
+    if (!listEl) return;
+
+    const q = adminCatalogSearch.trim().toLowerCase();
+    const matched = catalogCoursesData.filter(c => {
+        if (adminCatalogDuration !== 'all' && c.duration !== adminCatalogDuration) return false;
+        if (q) {
+            const hay = `${c.name} ${c.category} ${c.focus} ${c.duration}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+
+    if (countEl) {
+        countEl.innerText = `Showing ${Math.min(matched.length, adminCatalogLimit)} of ${matched.length} matches (Total: ${catalogCoursesData.length})`;
+    }
+
+    if (matched.length === 0) {
+        listEl.innerHTML = `<p style="color:#64748b; font-weight:700; padding:12px 0;">No courses match this filter.</p>`;
+        return;
+    }
+
+    const slice = matched.slice(0, adminCatalogLimit);
+    listEl.innerHTML = slice.map(c => {
+        const isActive = c.active !== false;
+        return `
+            <div class="admin-catalog-row ${isActive ? '' : 'is-hidden-course'}">
+                <div class="admin-grid-3">
+                    <div class="admin-field">
+                        <label>Course Name</label>
+                        <input type="text" value="${escapeHtml(c.name)}" onchange="updateAdminCatalogField('${escapeHtml(c.id)}', 'name', this.value)">
+                    </div>
+                    <div class="admin-field">
+                        <label>Duration</label>
+                        <select onchange="updateAdminCatalogField('${escapeHtml(c.id)}', 'duration', this.value)">
+                            ${CATALOG_DURATIONS.map(d => `<option value="${escapeHtml(d)}" ${c.duration === d ? 'selected' : ''}>${escapeHtml(d)}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label>Category</label>
+                        <input type="text" value="${escapeHtml(c.category)}" onchange="updateAdminCatalogField('${escapeHtml(c.id)}', 'category', this.value)">
+                    </div>
+                </div>
+                <div class="admin-grid-3">
+                    <div class="admin-field">
+                        <label>Career Goal</label>
+                        <select onchange="updateAdminCatalogField('${escapeHtml(c.id)}', 'goal', this.value)">
+                            ${CAREER_GOALS.filter(g => g.key !== 'all').map(g => `<option value="${g.key}" ${c.goal === g.key ? 'selected' : ''}>${g.label}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label>Key Focus & Outcome</label>
+                        <input type="text" value="${escapeHtml(c.focus)}" onchange="updateAdminCatalogField('${escapeHtml(c.id)}', 'focus', this.value)">
+                    </div>
+                    <div class="admin-field">
+                        <label>Fee (₹ Optional)</label>
+                        <input type="text" value="${escapeHtml(c.fee || '')}" placeholder="Blank = Enquire" onchange="updateAdminCatalogField('${escapeHtml(c.id)}', 'fee', this.value)">
+                    </div>
+                </div>
+                <div class="admin-catalog-row-actions">
+                    <button type="button" class="admin-status-toggle ${isActive ? 'is-live' : 'is-upcoming'}" onclick="toggleAdminCatalogActive('${escapeHtml(c.id)}')">
+                        ${isActive ? '🟢 VISIBLE ON SITE' : '🔴 HIDDEN FROM SITE'}
+                    </button>
+                    <button type="button" class="admin-btn-danger" style="padding:7px 14px; font-size:12px;" onclick="deleteAdminCatalogCourse('${escapeHtml(c.id)}')">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('') + (matched.length > adminCatalogLimit ? `
+        <div style="text-align:center; margin-top:16px;">
+            <button type="button" class="admin-btn-secondary" onclick="adminCatalogLimit += 40; renderAdminCatalogListOnly();">
+                Load More (${matched.length - adminCatalogLimit} remaining)
+            </button>
+        </div>
+    ` : '');
+}
+
+function addAdminCatalogCourse() {
+    const name = document.getElementById('new-cat-name')?.value.trim();
+    const duration = document.getElementById('new-cat-dur')?.value || '1 Month';
+    const category = document.getElementById('new-cat-category')?.value.trim() || 'General Courses';
+    const goal = document.getElementById('new-cat-goal')?.value || 'beginners';
+    const focus = document.getElementById('new-cat-focus')?.value.trim();
+    const fee = document.getElementById('new-cat-fee')?.value.trim() || '';
+
+    if (!name || !focus) {
+        alert('Please enter at least the Course Name and Key Focus.');
+        return;
+    }
+
+    catalogCoursesData.unshift({
+        id: 'cat_' + Date.now(),
+        name,
+        focus,
+        duration,
+        category,
+        goal,
+        fee,
+        active: true
+    });
+
+    document.getElementById('new-cat-name').value = '';
+    document.getElementById('new-cat-focus').value = '';
+    document.getElementById('new-cat-fee').value = '';
+
+    renderCourseCatalog();
+    renderAdminCatalogListOnly();
+    alert(`✅ Added "${name}". Click "Save & Publish Live" to push to Firebase.`);
+}
+
+function updateAdminCatalogField(courseId, field, value) {
+    const item = catalogCoursesData.find(c => c.id === courseId);
+    if (!item) return;
+    item[field] = value;
+    renderCourseCatalog();
+}
+
+function toggleAdminCatalogActive(courseId) {
+    const item = catalogCoursesData.find(c => c.id === courseId);
+    if (!item) return;
+    item.active = item.active === false ? true : false;
+    renderCourseCatalog();
+    renderAdminCatalogListOnly();
+}
+
+function deleteAdminCatalogCourse(courseId) {
+    const item = catalogCoursesData.find(c => c.id === courseId);
+    if (!item) return;
+    if (!confirm(`Delete "${item.name}" from the catalog?`)) return;
+    catalogCoursesData = catalogCoursesData.filter(c => c.id !== courseId);
+    renderCourseCatalog();
+    renderAdminCatalogListOnly();
+}
+
+function resetAdminCatalogDefaults() {
+    if (!confirm('Restore all 295 default prospectus courses? Unsaved custom edits will be replaced.')) return;
+    catalogCoursesData = JSON.parse(JSON.stringify(defaultCatalogCourses));
+    renderCourseCatalog();
+    renderAdminTabContent('courses');
+}
+
+// Trigger animations, App Ecosystem rendering, Course Catalog, Firebase live config, and #admin routing on load
 window.onload = function() {
     startCycle();
     renderInstituteApps('all');
     applyLiveSiteConfigToDOM();
+    renderCourseCatalog();
     initRealtimeSiteConfigSync();
     syncPlayStoreMetadata();
     checkAdminHashRoute();
