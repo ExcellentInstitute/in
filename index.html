@@ -137,7 +137,13 @@
     <!-- ========================================== -->
     <div id="view-courses" class="page-view hidden">
         <section class="page-section">
-            <h2 class="section-title text-center">Our Elite Programs</h2>
+            <h2 class="section-title text-center" style="margin-bottom: 12px;">Our Elite Programs</h2>
+            <div class="courses-sub-cta">
+                <span>Most popular featured tracks with instant fee details</span>
+                <button type="button" class="jump-catalog-btn" onclick="scrollToFullCatalog()">
+                    <i class="fa-solid fa-compass"></i> Browse Full 295+ Course Prospectus <i class="fa-solid fa-arrow-down"></i>
+                </button>
+            </div>
             <div class="main-content">
                 <div class="card">
                     <div class="card-header">01. Foundation Tracks</div>
@@ -195,6 +201,64 @@
                         <div class="fee-display">Fee: <span class="fee-strike">₹2000</span><span class="fee-active">₹1500*</span></div>
                     </div>
                 </div>
+            </div>
+
+            <!-- COMPLETE 295+ COURSE PROSPECTUS EXPLORER -->
+            <div id="course-catalog-wrapper" class="catalog-wrapper">
+                <div class="catalog-hero">
+                    <div class="dev-badge-pill">
+                        <i class="fa-solid fa-book-open-reader"></i> COMPLETE COURSE PROSPECTUS
+                    </div>
+                    <h2>Explore <span id="catalog-hero-total">295</span>+ Career-Focused Courses</h2>
+                    <p>Filter by your career goal, preferred duration, or search any skill to find the right program instantly.</p>
+
+                    <div class="catalog-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="catalog-search-input" placeholder="Search courses (e.g., Tally, Python, AutoCAD, SSC Typing, ADCA, Cyber, GST)..." oninput="handleCatalogSearch(this.value)">
+                        <button type="button" id="catalog-search-clear" class="catalog-clear-x hidden" onclick="clearCatalogSearch()" title="Clear search">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="catalog-quick-stats">
+                        <span><strong id="catalog-stat-active">295</strong> Active Courses</span>
+                        <span>•</span>
+                        <span><strong>9</strong> Flexible Durations</span>
+                        <span>•</span>
+                        <span><strong>8</strong> Career Tracks</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Career Goal Quick-Pick -->
+                <div class="catalog-filter-block">
+                    <div class="catalog-filter-label"><i class="fa-solid fa-bullseye"></i> 1. Pick by Career Goal</div>
+                    <div id="catalog-goals-bar" class="catalog-goals-strip"></div>
+                </div>
+
+                <!-- Step 2: Duration Tabs -->
+                <div class="catalog-filter-block">
+                    <div class="catalog-filter-label"><i class="fa-regular fa-clock"></i> 2. Filter by Duration</div>
+                    <div id="catalog-duration-bar" class="catalog-duration-tabs"></div>
+                </div>
+
+                <!-- Toolbar: Category Dropdown + Result Count -->
+                <div class="catalog-toolbar">
+                    <div id="catalog-results-meta" class="catalog-results-meta">Showing courses...</div>
+                    <div class="catalog-toolbar-right">
+                        <select id="catalog-category-select" class="catalog-cat-select" onchange="setCatalogCategory(this.value)">
+                            <option value="all">All Categories</option>
+                        </select>
+                        <button type="button" id="catalog-reset-btn" class="catalog-reset-btn hidden" onclick="resetCatalogFilters()">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Catalog Grid -->
+                <div id="catalog-courses-grid" class="catalog-grid"></div>
+
+                <!-- Load More Button -->
+                <div id="catalog-load-more-area" class="catalog-load-more-wrap"></div>
             </div>
         </section>
     </div>
