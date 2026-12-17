@@ -225,11 +225,12 @@ header.tv-glitch { animation: tvShutDown 0.6s ease-out forwards; background: #ff
     background: #060b14; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
     overflow: hidden; display: flex; white-space: nowrap; padding: 12px 0; position: relative; z-index: 9;
 }
-.ticker-track { display: flex; align-items: center; animation: moveTrain 30s linear infinite; }
+.ticker-track { display: flex; align-items: center; animation: moveTrain 42s linear infinite; }
 .ticker-track:hover { animation-play-state: paused; cursor: default; }
 .train-msg { display: flex; align-items: center; padding-right: 50px; }
 .highlight-text { color: var(--neon); font-weight: 900; font-size: 14px; margin: 0 15px; letter-spacing: 1px; text-transform: uppercase; }
-.train-car { background: white; color: var(--navy); padding: 5px 12px; border-radius: 6px; border-bottom: 3px solid var(--brand); font-weight: 900; font-size: 11px; text-transform: uppercase; }
+.train-car { background: white; color: var(--navy); padding: 5px 12px; border-radius: 6px; border-bottom: 3px solid var(--brand); font-weight: 900; font-size: 11px; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+.train-car:hover { background: var(--neon); color: var(--navy); transform: translateY(-2px); }
 .train-link { color: #475569; font-size: 16px; margin: 0 2px; font-weight: 900; }
 @keyframes moveTrain { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
