@@ -45,7 +45,7 @@
         <div class="nav-links">
             <button onclick="switchPage('home')" class="nav-item active" id="nav-home">Home</button>
             <button onclick="switchPage('courses')" class="nav-item" id="nav-courses">Courses</button>
-            <button onclick="switchPage('apps')" class="nav-item" id="nav-apps">Our Apps <span class="nav-app-badge">5</span></button>
+            <button onclick="switchPage('apps')" class="nav-item" id="nav-apps">Our Apps <span class="nav-app-badge">6</span></button>
             <button onclick="switchPage('about')" class="nav-item" id="nav-about">About & Team</button>
             <button onclick="switchPage('portal')" class="nav-btn-highlight" id="nav-portal">Student Portal</button>
         </div>
@@ -60,7 +60,7 @@
     <div class="mobile-nav" id="mobileNav">
         <button onclick="switchPage('home'); toggleMobileNav()">Home</button>
         <button onclick="switchPage('courses'); toggleMobileNav()">Courses</button>
-        <button id="mobile-nav-apps" onclick="switchPage('apps'); toggleMobileNav()">Our Apps (3 Live • 2 Upcoming)</button>
+        <button id="mobile-nav-apps" onclick="switchPage('apps'); toggleMobileNav()">Our Apps (3 Live • 3 Upcoming)</button>
         <button onclick="switchPage('about'); toggleMobileNav()">About & Team</button>
         <button onclick="switchPage('portal'); toggleMobileNav()">Student Portal</button>
         <button onclick="forceHardRefresh(this); toggleMobileNav()" style="color: var(--brand);">
@@ -83,31 +83,39 @@
                 <div class="ticker-track">
                     <div class="train-msg">
                         <span style="font-size: 24px;">🚂</span>
-                        <span class="highlight-text">📢 ADMISSIONS OPEN FOR 8TH & ABOVE STUDENTS!</span>
-                        <span class="train-car">BCC</span><span class="train-link">▬</span>
-                        <span class="train-car">CCC</span><span class="train-link">▬</span>
-                        <span class="train-car">CMS</span><span class="train-link">▬</span>
-                        <span class="train-car">Computer Typing</span><span class="train-link">▬</span>
-                        <span class="train-car">DCA</span><span class="train-link">▬</span>
-                        <span class="train-car">PGDCA</span><span class="train-link">▬</span>
-                        <span class="train-car">Web Development</span><span class="train-link">▬</span>
-                        <span class="train-car">Graphic Design</span><span class="train-link">▬</span>
-                        <span class="train-car">Tally</span><span class="train-link">▬</span>
-                        <span class="train-car">Core Java</span> 🚃
+                        <span class="highlight-text">📢 ADMISSIONS OPEN — 295+ CAREER-FOCUSED COURSES!</span>
+                        <span class="train-car" onclick="openCourseFromTicker('BCC')">BCC</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('CCC')">CCC</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('DCA')">DCA</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('PGDCA')">PGDCA</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('ADCA')">ADCA</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Tally Prime + GST')">Tally Prime + GST</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Advanced Excel')">Advanced Excel</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Python & AI')">Python & AI</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Data Science')">Data Science</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Full Stack Web')">Full Stack Web</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('AutoCAD')">AutoCAD</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Ethical Hacking')">Ethical Hacking</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('SSC/RRB Typing')">SSC/RRB Typing</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('+280 More')">+280 More</span> 🚃
                     </div>
                     <div class="train-msg">
                         <span style="font-size: 24px;">🚂</span>
-                        <span class="highlight-text">📢 ADMISSIONS OPEN FOR 8TH & ABOVE STUDENTS!</span>
-                        <span class="train-car">BCC</span><span class="train-link">▬</span>
-                        <span class="train-car">CCC</span><span class="train-link">▬</span>
-                        <span class="train-car">CMS</span><span class="train-link">▬</span>
-                        <span class="train-car">Computer Typing</span><span class="train-link">▬</span>
-                        <span class="train-car">DCA</span><span class="train-link">▬</span>
-                        <span class="train-car">PGDCA</span><span class="train-link">▬</span>
-                        <span class="train-car">Web Development</span><span class="train-link">▬</span>
-                        <span class="train-car">Graphic Design</span><span class="train-link">▬</span>
-                        <span class="train-car">Tally</span><span class="train-link">▬</span>
-                        <span class="train-car">Core Java</span> 🚃
+                        <span class="highlight-text">📢 ADMISSIONS OPEN — 295+ CAREER-FOCUSED COURSES!</span>
+                        <span class="train-car" onclick="openCourseFromTicker('BCC')">BCC</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('CCC')">CCC</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('DCA')">DCA</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('PGDCA')">PGDCA</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('ADCA')">ADCA</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Tally Prime + GST')">Tally Prime + GST</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Advanced Excel')">Advanced Excel</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Python & AI')">Python & AI</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Data Science')">Data Science</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Full Stack Web')">Full Stack Web</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('AutoCAD')">AutoCAD</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('Ethical Hacking')">Ethical Hacking</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('SSC/RRB Typing')">SSC/RRB Typing</span><span class="train-link">▬</span>
+                        <span class="train-car" onclick="openCourseFromTicker('+280 More')">+280 More</span> 🚃
                     </div>
                 </div>
             </div>
@@ -368,7 +376,7 @@
                     
                     <div class="apps-stats-bar">
                         <div class="app-stat-box">
-                            <span class="stat-num" id="stat-total-apps">5</span>
+                            <span class="stat-num" id="stat-total-apps">6</span>
                             <span class="stat-lbl">Total Apps</span>
                         </div>
                         <div class="app-stat-box live-stat">
@@ -376,7 +384,7 @@
                             <span class="stat-lbl">Live on Play Store</span>
                         </div>
                         <div class="app-stat-box upcoming-stat">
-                            <span class="stat-num" id="stat-upcoming-apps">2</span>
+                            <span class="stat-num" id="stat-upcoming-apps">3</span>
                             <span class="stat-lbl">In Development</span>
                         </div>
                     </div>
@@ -395,13 +403,13 @@
             <!-- Interactive Filter Controls -->
             <div class="apps-filter-bar">
                 <button class="app-filter-btn active" onclick="filterInstituteApps('all', this)">
-                    All Apps <span class="count-pill" id="pill-all-apps">5</span>
+                    All Apps <span class="count-pill" id="pill-all-apps">6</span>
                 </button>
                 <button class="app-filter-btn" onclick="filterInstituteApps('live', this)">
                     <span class="pulse-dot"></span> Live on Play Store <span class="count-pill" id="pill-live-apps">3</span>
                 </button>
                 <button class="app-filter-btn" onclick="filterInstituteApps('upcoming', this)">
-                    <i class="fa-solid fa-code-branch"></i> Upcoming Offline IDEs <span class="count-pill" id="pill-upcoming-apps">2</span>
+                    <i class="fa-solid fa-code-branch"></i> In Development <span class="count-pill" id="pill-upcoming-apps">3</span>
                 </button>
             </div>
 
@@ -428,7 +436,7 @@
                     <!-- Upgraded Multi-App Ecosystem Card -->
                     <div class="portal-card app-card">
                         <div class="app-card-content" style="width: 100%;">
-                            <div class="portal-app-pill" id="portal-app-pill-text">3 LIVE • 2 UPCOMING</div>
+                            <div class="portal-app-pill" id="portal-app-pill-text">3 LIVE • 3 UPCOMING</div>
                             <h3><i class="fa-solid fa-layer-group"></i> Institute App Suite</h3>
                             <p>Download our official student portal and offline programming IDEs directly from Google Play.</p>
                             
@@ -463,7 +471,7 @@
 
                             <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 15px;">
                                 <button type="button" onclick="switchPage('apps')" class="explore-all-apps-btn">
-                                    Explore All 5 Apps <i class="fa-solid fa-arrow-right"></i>
+                                    Explore All <span id="portal-total-apps-count">6</span> Apps <i class="fa-solid fa-arrow-right"></i>
                                 </button>
                                 <a href="https://play.google.com/store/apps/dev?id=6460003774837792893" target="_blank" rel="noopener noreferrer" class="play-store-btn-small">
                                     <i class="fa-brands fa-google-play"></i> 
